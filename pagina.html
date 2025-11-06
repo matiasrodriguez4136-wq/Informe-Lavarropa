@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Lavadora Arduino - 4to Año</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #e74c3c;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h2 {
+            color: var(--dark);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        h3 {
+            color: var(--primary);
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        .intro {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .material-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 8px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .simulation {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .washer {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            position: relative;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .washer-door {
+            width: 150px;
+            height: 150px;
+            background: #3498db;
+            border-radius: 50%;
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border: 5px solid #2980b9;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        button {
+            padding: 0.7rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        .status {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                align-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Proyecto Lavadora Automática con Arduino</h1>
+            <p>Proyecto de 4to año - Electrónica y Programación</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro card">
+            <h2>Introducción</h2>
+            <p>Este proyecto consiste en el diseño y construcción de una lavadora automática controlada por Arduino. El sistema permite realizar diferentes ciclos de lavado mediante programación, utilizando componentes electrónicos accesibles y de bajo costo.</p>
+        </section>
+        
+        <section class="card">
+            <h2>Materiales Utilizados</h2>
+            <div class="materials-grid">
+                <div class="material-item">
+                    <h3>Arduino Uno</h3>
+                    <p>Microcontrolador principal para controlar todo el sistema</p>
+                </div>
+                <div class="material-item">
+                    <h3>Motor DC 12V</h3>
+                    <p>Para el movimiento del tambor durante lavado y centrifugado</p>
+                </div>
+                <div class="material-item">
+                    <h3>Bomba de Agua 12V</h3>
+                    <p>Para el llenado y vaciado del tanque de agua</p>
+                </div>
+                <div class="material-item">
+                    <h3>Driver TB6612</h3>
+                    <p>Controlador para el motor DC, permite cambiar dirección y velocidad</p>
+                </div>
+                <div class="material-item">
+                    <h3>Pantalla LCD I2C</h3>
+                    <p>Para mostrar información del ciclo de lavado</p>
+                </div>
+                <div class="material-item">
+                    <h3>Pulsadores</h3>
+                    <p>Para seleccionar programas y controlar la lavadora</p>
+                </div>
+                <div class="material-item">
+                    <h3>Resistencias</h3>
+                    <p>Para limitar corriente en circuitos y proteger componentes</p>
+                </div>
+                <div class="material-item">
+                    <h3>Cables</h3>
+                    <p>Para interconectar todos los componentes electrónicos</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>Proceso de Lavado</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Remojado</h3>
+                        <p>La lavadora se llena con agua y detergente. El motor gira lentamente para remojar la ropa durante varios minutos, permitiendo que el detergente penetre en las fibras.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Lavado</h3>
+                        <p>El motor gira alternando direcciones a velocidad media durante un tiempo programado. Esto genera el movimiento necesario para limpiar la ropa.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Primer Desagote</h3>
+                        <p>Se activa la bomba de agua para vaciar el tanque y eliminar el agua sucia del primer ciclo de lavado.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Enjuagado</h3>
+                        <p>La lavadora se llena con agua limpia y el motor gira para enjuagar la ropa, eliminando los residuos de detergente.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Segundo Desagote</h3>
+                        <p>Se activa nuevamente la bomba para vaciar el agua del enjuague.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Centrifugado</h3>
+                        <p>El motor gira a alta velocidad en una sola dirección para extraer el exceso de agua de la ropa mediante fuerza centrífuga.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="simulation card">
+            <h2>Simulación de Funcionamiento</h2>
+            <div class="washer">
+                <div class="washer-door">LAVARROPAS</div>
+            </div>
+            <div class="controls">
+                <button id="startBtn">Iniciar Lavado</button>
+                <button id="pauseBtn">Pausar</button>
+                <button id="resetBtn">Reiniciar</button>
+            </div>
+            <div class="status" id="status">Listo para comenzar</div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Proyecto de 4to Año - Lavadora Automática con Arduino</p>
+            <p>Escuela Industrial N°9</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startBtn = document.getElementById('startBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const status = document.getElementById('status');
+            const washerDoor = document.querySelector('.washer-door');
+            
+            let isRunning = false;
+            let currentStep = 0;
+            let interval;
+            
+            const steps = [
+                "Remojado: Llenando con agua y detergente...",
+                "Lavado: Girando el tambor...",
+                "Desagote: Vaciando agua sucia...",
+                "Enjuagado: Llenando con agua limpia...",
+                "Desagote: Vaciando agua de enjuague...",
+                "Centrifugado: Giro a alta velocidad...",
+                "Lavado completado!"
+            ];
+            
+            startBtn.addEventListener('click', function() {
+                if (!isRunning) {
+                    isRunning = true;
+                    currentStep = 0;
+                    status.textContent = steps[currentStep];
+                    washerDoor.style.animation = "spin 3s linear infinite";
+                    
+                    interval = setInterval(function() {
+                        currentStep++;
+                        if (currentStep < steps.length) {
+                            status.textContent = steps[currentStep];
+                            
+                            // Cambiar animación para centrifugado
+                            if (currentStep === 5) {
+                                washerDoor.style.animation = "fastSpin 1s linear infinite";
+                            }
+                        } else {
+                            clearInterval(interval);
+                            isRunning = false;
+                            washerDoor.style.animation = "none";
+                        }
+                    }, 3000);
+                }
+            });
+            
+            pauseBtn.addEventListener('click', function() {
+                if (isRunning) {
+                    clearInterval(interval);
+                    isRunning = false;
+                    status.textContent = "Ciclo pausado";
+                    washerDoor.style.animationPlayState = "paused";
+                }
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                clearInterval(interval);
+                isRunning = false;
+                currentStep = 0;
+                status.textContent = "Listo para comenzar";
+                washerDoor.style.animation = "none";
+            });
+        });
+        
+        // Añadir estilos de animación
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            
+            @keyframes fastSpin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
